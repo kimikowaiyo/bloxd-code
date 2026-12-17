@@ -1,112 +1,132 @@
 
 
-<!doctype html>
+<!DOCTYPE html>
 
 <html lang="ja">
 
 <head>
 
-<meta charset="utf-8">
+<meta charset="UTF-8">
 
 <meta name="viewport" content="width=device-width,initial-scale=1">
 
-<meta name="theme-color" content="#101827">
-
-<title>Bloxd Code Studio v2.0</title>
+<title>Bloxd Code Studio v3.0</title>
 
 <style>
 
-:root{color-scheme:dark;--bg:#0d1421;--panel:#151f30;--line:#2a3a53;--text:#edf3ff;--muted:#9aabc4;--blue:#69a7ff;--green:#70d6a0;--red:#ff8585}
+:root {
 
-*{box-sizing:border-box}
+ --bg:#0b1120;--panel:#151f32;--panel2:#1d2b43;
 
-body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,sans-serif}
+ --line:#30415d;--text:#edf3ff;--muted:#9aabc4;
 
-button,input,textarea,select{font:inherit}
-
-button{cursor:pointer;border:1px solid var(--line);background:#22324b;color:var(--text);border-radius:9px;padding:9px 12px}
-
-button:hover{border-color:var(--blue)}
-
-.primary{background:#2866b5;border-color:#397fd5}
-
-.danger{background:#42252d}
-
-header{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;border-bottom:1px solid var(--line);background:#111b2b;position:sticky;top:0;z-index:5}
-
-.brand{font-weight:750;font-size:17px}
-
-.layout{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:calc(100vh - 64px)}
-
-aside{border-right:1px solid var(--line);padding:16px 12px;background:#111a29}
-
-.navlabel{font-size:11px;color:#788ba8;font-weight:700;padding:12px 10px 6px}
-
-.nav{width:100%;display:block;text-align:left;background:transparent;border-color:transparent;margin:2px 0}
-
-.nav.active{background:#203552;border-color:#34577f}
-
-main{padding:20px;max-width:1500px;width:100%;margin:auto;min-width:0}
-
-.page{display:none}.page.active{display:block}
-
-.welcome{margin-bottom:18px}.welcome h1{font-size:24px;margin:0 0 4px}
-
-.muted,p{color:var(--muted)}
-
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-
-.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:16px;min-width:0}
-
-.card h2,.card h3{margin:0 0 10px}
-
-.field,textarea{width:100%;background:#0d1726;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:10px}
-
-textarea{resize:vertical;min-height:240px;font:13px/1.6 monospace}
-
-.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-
-.between{justify-content:space-between}
-
-.editor-layout{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:14px}
-
-.result{white-space:pre-wrap;background:#0b1523;border:1px solid var(--line);border-radius:9px;padding:12px;overflow-wrap:anywhere;margin-top:10px}
-
-.result.ok{border-color:#347a5b}.result.err{border-color:#8a4545;color:#ffc0c0}
-
-.notice{border:1px solid #67532c;background:#302819;color:#f5d99c;padding:12px;border-radius:10px;margin:12px 0}
-
-.project-list{display:grid;gap:8px}
-
-.project{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px;background:#111c2c;border:1px solid var(--line);border-radius:9px}
-
-label{display:block;color:var(--muted);font-size:12px;margin:10px 0 5px}
-
-.apiitem{padding:12px;border:1px solid var(--line);border-radius:9px;margin-top:8px}
-
-a{color:#9ec6ff}
-
-.template{width:100%;text-align:left;margin:4px 0}
-
-footer{padding:24px 0;color:var(--muted);font-size:12px}
-
-@media(max-width:850px){
-
-.layout{grid-template-columns:1fr}
-
-aside{display:flex;overflow:auto;border-right:0;border-bottom:1px solid var(--line);padding:8px;gap:4px}
-
-.navlabel{display:none}.nav{white-space:nowrap;width:auto}
-
-.editor-layout{grid-template-columns:1fr}
+ --blue:#579cff;--green:#5bd69a;--red:#ff8585;
 
 }
 
-@media(max-width:560px){
+*{box-sizing:border-box}
 
-header{padding:0 10px}.brand{font-size:14px}
+body{margin:0;background:var(--bg);color:var(--text);
 
-main{padding:12px}.grid{grid-template-columns:1fr}
+ font:14px/1.6 system-ui,-apple-system,sans-serif}
+
+button,input,textarea,select{font:inherit}
+
+button{background:#223552;color:white;border:1px solid var(--line);
+
+ border-radius:8px;padding:9px 12px;cursor:pointer}
+
+button:hover{border-color:var(--blue)}
+
+.primary{background:#2869bd;border-color:#4389dc}
+
+.danger{background:#482832}
+
+header{height:60px;background:#111b2c;border-bottom:1px solid var(--line);
+
+ display:flex;align-items:center;justify-content:space-between;
+
+ padding:0 16px;position:sticky;top:0;z-index:5}
+
+.brand{font-size:17px;font-weight:800}
+
+.layout{display:grid;grid-template-columns:210px 1fr;min-height:calc(100vh - 60px)}
+
+aside{background:#111a29;border-right:1px solid var(--line);padding:12px}
+
+.nav{display:block;width:100%;text-align:left;margin:4px 0;background:transparent;border-color:transparent}
+
+.nav.active{background:#233a5b;border-color:#3a5c89}
+
+main{padding:20px;max-width:1450px;width:100%;margin:auto;min-width:0}
+
+.page{display:none}.page.active{display:block}
+
+h1{font-size:24px;margin:0 0 5px}
+
+h2{font-size:18px;margin:0 0 12px}
+
+h3{font-size:15px;margin:0 0 8px}
+
+p{color:var(--muted)}
+
+.card{background:var(--panel);border:1px solid var(--line);
+
+ border-radius:12px;padding:16px;margin-bottom:14px;min-width:0}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+
+.between{justify-content:space-between}
+
+.field,textarea,select{width:100%;background:#0c1627;color:var(--text);
+
+ border:1px solid var(--line);border-radius:8px;padding:11px}
+
+textarea{min-height:180px;resize:vertical;font:13px/1.6 monospace}
+
+#code{min-height:380px}
+
+label{display:block;color:var(--muted);margin:10px 0 5px}
+
+.muted{color:var(--muted)}
+
+.small{font-size:12px}
+
+.result{background:#0b1525;border:1px solid var(--line);
+
+ border-radius:9px;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+
+.good{border-color:#397e5c}.bad{border-color:#984c4c}
+
+.navtitle{font-size:11px;color:#7186a5;margin:18px 8px 5px}
+
+.tag{display:inline-block;background:#243a59;border-radius:5px;
+
+ padding:3px 7px;font-size:11px;margin:2px}
+
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+
+.rule{border:1px solid var(--line);padding:10px;border-radius:8px;margin:8px 0}
+
+footer{color:var(--muted);padding:20px 0;font-size:12px}
+
+@media(max-width:760px){
+
+ .layout{grid-template-columns:1fr}
+
+ aside{display:flex;overflow-x:auto;padding:6px;gap:3px}
+
+ .navtitle{display:none}
+
+ .nav{white-space:nowrap;width:auto}
+
+ main{padding:12px}
+
+ .grid{grid-template-columns:1fr}
+
+ header{padding:0 10px}
 
 }
 
@@ -118,15 +138,17 @@ main{padding:12px}.grid{grid-template-columns:1fr}
 
 <header>
 
-  <div class="brand">🅱 Bloxd Code Studio <span class="muted">v2.0</span></div>
+ <div class="brand">🧠 Bloxd Code Studio <span class="muted">v3.0</span></div>
 
-  <div class="row">
+ <div class="row">
 
-    <button id="newProject">＋ 新規</button>
+  <span class="small" style="color:#5bd69a">● ローカル処理</span>
 
-    <button class="primary" id="headerSave">保存</button>
+  <button id="newBtn">＋ 新規</button>
 
-  </div>
+  <button class="primary" id="saveBtn">保存</button>
+
+ </div>
 
 </header>
 
@@ -134,21 +156,25 @@ main{padding:12px}.grid{grid-template-columns:1fr}
 
 <aside>
 
-  <div class="navlabel">WORKSPACE</div>
+ <div class="navtitle">WORKSPACE</div>
 
-  <button class="nav active" data-page="home">⌂ ホーム</button>
+ <button class="nav active" data-page="home">⌂ ホーム</button>
 
-  <button class="nav" data-page="editor">⌘ コードエディター</button>
+ <button class="nav" data-page="builder">✦ 日本語から生成</button>
 
-  <button class="nav" data-page="builder">✦ 文章からコード生成</button>
+ <button class="nav" data-page="editor">⌘ コードエディター</button>
 
-  <button class="nav" data-page="api">⌕ API辞典</button>
+ <button class="nav" data-page="brain">🧠 解析エンジン</button>
 
-  <button class="nav" data-page="templates">▤ テンプレート</button>
+ <button class="nav" data-page="rules">📚 学習ルール</button>
 
-  <div class="navlabel">PROJECT</div>
+ <button class="nav" data-page="api">⌕ API辞典</button>
 
-  <button class="nav" data-page="projects">▣ 保存したプロジェクト</button>
+ <button class="nav" data-page="templates">▤ テンプレート</button>
+
+ <div class="navtitle">PROJECT</div>
+
+ <button class="nav" data-page="projects">▣ 保存したプロジェクト</button>
 
 </aside>
 
@@ -156,163 +182,171 @@ main{padding:12px}.grid{grid-template-columns:1fr}
 
 <section class="page active" id="page-home">
 
-  <div class="welcome">
+ <h1>開発ワークスペース</h1>
 
-    <h1>開発ワークスペース</h1>
+ <p>日本語の指示からBloxd用JavaScriptを生成する開発環境。</p>
 
-    <p>Bloxd.ioのコードを作成・編集・管理できます。</p>
+ <div class="grid">
 
-  </div>
+  <div class="card">
 
-  <div class="grid">
+   <h2>✦ 日本語コード生成</h2>
 
-    <div class="card">
+   <p>文章を解析して、プログラムを組み立てます。</p>
 
-      <h3>✦ 文章からコード生成</h3>
-
-      <p>日本語の指示を解析してコードを組み立てます。</p>
-
-      <button class="primary" data-goto="builder">開く</button>
-
-    </div>
-
-    <div class="card">
-
-      <h3>⌘ コードエディター</h3>
-
-      <p>コード編集・構文チェック・コピー・ダウンロード。</p>
-
-      <button data-goto="editor">開く</button>
-
-    </div>
-
-    <div class="card">
-
-      <h3>⌕ API辞典</h3>
-
-      <p>Bloxd公式APIの仕様を確認できます。</p>
-
-      <button data-goto="api">開く</button>
-
-    </div>
-
-    <div class="card">
-
-      <h3>▤ テンプレート</h3>
-
-      <p>基本コードをすぐに利用できます。</p>
-
-      <button data-goto="templates">開く</button>
-
-    </div>
-
-  </div>
-
-  <div class="card" style="margin-top:14px">
-
-    <h3>最近のプロジェクト</h3>
-
-    <div id="recentProjects" class="project-list"></div>
-
-  </div>
-
-  <div class="notice">
-
-    このサイトはAIを使用しません。文章解析とコードテンプレートによってコードを生成します。
-
-  </div>
-
-</section>
-
-<section class="page" id="page-builder">
-
-  <div class="welcome">
-
-    <h1>文章からコード生成</h1>
-
-    <p>作りたい機能を日本語で入力してください。</p>
+   <button class="primary" data-go="builder">開く →</button>
 
   </div>
 
   <div class="card">
 
-    <label>作りたい機能</label>
+   <h2>🧠 解析エンジン</h2>
 
-    <textarea id="taskInput" style="min-height:150px;font-family:inherit"
+   <p>文章をどのように理解したのか確認できます。</p>
 
-      placeholder="例：プレイヤーがワールドに参加したら、こんにちは！とメッセージを送ってください。"></textarea>
-
-    <div class="row" style="margin-top:12px">
-
-      <button class="primary" id="generateCode">コードを生成</button>
-
-      <button id="clearTask">クリア</button>
-
-    </div>
-
-    <div id="analysisResult" class="result">ここに解析結果が表示されます。</div>
-
-    <label>生成されたコード</label>
-
-    <textarea id="generatedCode" style="min-height:260px" spellcheck="false"></textarea>
-
-    <div class="row" style="margin-top:10px">
-
-      <button class="primary" id="useGenerated">エディターに送る</button>
-
-      <button id="copyGenerated">コピー</button>
-
-    </div>
+   <button data-go="brain">開く →</button>
 
   </div>
 
-  <div class="card" style="margin-top:14px">
+  <div class="card">
 
-    <h3>対応している指示の例</h3>
+   <h2>📚 学習ルール</h2>
 
-    <button class="template example">プレイヤーが参加したら、ようこそ！と表示する</button>
+   <p>新しい言葉や処理を自分で登録できます。</p>
 
-    <button class="template example">プレイヤーが参加したら、Yellow Kartを出現させて乗せる</button>
-
-    <button class="template example">プレイヤーがチャットしたときに処理する</button>
-
-    <button class="template example">一定時間ごとに処理を実行する</button>
+   <button data-go="rules">開く →</button>
 
   </div>
+
+  <div class="card">
+
+   <h2>⌘ コードエディター</h2>
+
+   <p>生成したコードの編集・保存・ダウンロード。</p>
+
+   <button data-go="editor">開く →</button>
+
+  </div>
+
+ </div>
+
+ <div class="card">
+
+  <h2>このエンジンの仕組み</h2>
+
+  <div class="result">
+
+   ① 日本語入力
+
+       ↓
+
+   ② 文章の分割・正規化
+
+       ↓
+
+   ③ イベント・条件・処理の抽出
+
+       ↓
+
+   ④ AST（プログラムの内部構造）を作成
+
+       ↓
+
+   ⑤ JavaScriptに変換
+
+       ↓
+
+   ⑥ エラー・未対応部分を確認
+
+  </div>
+
+ </div>
+
+ <div class="card">
+
+  <h3>重要な制限</h3>
+
+  <p>AIモデルは搭載していません。対応できる文章は解析ルールによって決まります。未知のAPIや処理は勝手に作らず、未対応として表示します。</p>
+
+ </div>
+
+</section>
+
+<section class="page" id="page-builder">
+
+ <h1>日本語からコードを生成</h1>
+
+ <p>作りたいプログラムを普通の日本語で入力してください。</p>
+
+ <div class="card">
+
+  <label>作りたいプログラム</label>
+
+  <textarea id="request" style="min-height:160px"
+
+   placeholder="例：プレイヤーが参加したら、ようこそとメッセージを送る。"></textarea>
+
+  <div class="row" style="margin-top:10px">
+
+   <button class="primary" id="generate">文章を解析してコード生成</button>
+
+   <button id="example">サンプルを入力</button>
+
+   <button id="clearRequest">クリア</button>
+
+  </div>
+
+ </div>
+
+ <div class="card">
+
+  <h2>解析結果</h2>
+
+  <div id="analysisResult" class="result">まだ解析されていません。</div>
+
+ </div>
+
+ <div class="card">
+
+  <h2>生成されたコード</h2>
+
+  <textarea id="generatedCode" style="min-height:280px"
+
+   placeholder="ここにコードが生成されます。"></textarea>
+
+  <div class="row" style="margin-top:10px">
+
+   <button class="primary" id="toEditor">エディターに送る</button>
+
+   <button id="copyGenerated">コピー</button>
+
+  </div>
+
+ </div>
+
+ <div class="card">
+
+  <h2>未対応の指示</h2>
+
+  <div id="unknownResult" class="result">なし</div>
+
+ </div>
 
 </section>
 
 <section class="page" id="page-editor">
 
-  <div class="welcome">
+ <h1>コードエディター</h1>
 
-    <h1>コードエディター</h1>
+ <div class="card">
 
-    <p>Bloxd World Code / Code Block向けJavaScript</p>
+  <label>プロジェクト名</label>
 
-  </div>
+  <input class="field" id="projectName" value="新しいプロジェクト">
 
-  <div class="row between">
+  <label>JavaScript</label>
 
-    <input class="field" id="projectName" value="新しいプロジェクト" style="max-width:240px">
-
-    <div class="row">
-
-      <button id="checkCode">構文チェック</button>
-
-      <button id="copyCode" class="primary">コピー</button>
-
-      <button id="downloadCode">.js保存</button>
-
-    </div>
-
-  </div>
-
-  <div class="editor-layout" style="margin-top:12px">
-
-    <div>
-
-      <textarea id="codeEditor" spellcheck="false">// Bloxd World Code
+  <textarea id="code" spellcheck="false">// Bloxd World Code
 
 onPlayerJoin = (playerId) => {
 
@@ -320,167 +354,197 @@ onPlayerJoin = (playerId) => {
 
 };</textarea>
 
-      <div class="row between muted">
+  <div class="row" style="margin-top:10px">
 
-        <span id="lineCount">行数: 4</span>
+   <button id="check" class="primary">構文チェック</button>
 
-        <span id="charCount">文字数: 0</span>
+   <button id="copyCode">コピー</button>
 
-      </div>
-
-      <div id="checkResult" class="result">構文チェック結果がここに表示されます。</div>
-
-    </div>
-
-    <div class="card">
-
-      <h3>クイック操作</h3>
-
-      <button class="template" data-insert="join">プレイヤー参加</button>
-
-      <button class="template" data-insert="chat">チャットイベント</button>
-
-      <button class="template" data-insert="tick">定期処理</button>
-
-      <button class="template" data-insert="message">メッセージ送信</button>
-
-      <label>メモ</label>
-
-      <textarea id="projectNotes" style="min-height:100px;font-family:inherit"></textarea>
-
-      <button id="saveProject" class="primary" style="width:100%;margin-top:10px">保存</button>
-
-    </div>
+   <button id="download">.js ダウンロード</button>
 
   </div>
+
+  <p id="checkResult" class="result">チェック待ち</p>
+
+  <div class="small muted" id="counts"></div>
+
+ </div>
+
+ <div class="card">
+
+  <label>メモ</label>
+
+  <textarea id="notes" style="min-height:90px"></textarea>
+
+ </div>
+
+</section>
+
+<section class="page" id="page-brain">
+
+ <h1>解析エンジン</h1>
+
+ <p>文章をプログラムに変換する内部処理を確認できます。</p>
+
+ <div class="card">
+
+  <h2>現在の解析ルール</h2>
+
+  <div id="engineStats" class="result"></div>
+
+ </div>
+
+ <div class="card">
+
+  <h2>ASTとは？</h2>
+
+  <p>ASTはAbstract Syntax Treeの略です。文章をそのままコードに置き換えるのではなく、処理の意味を整理したデータ構造に変換します。</p>
+
+  <pre class="result">{
+
+  "type": "event",
+
+  "name": "onPlayerJoin",
+
+  "actions": [
+
+    {
+
+      "type": "message",
+
+      "target": "playerId",
+
+      "text": "ようこそ"
+
+    }
+
+  ]
+
+}</pre>
+
+ </div>
+
+ <div class="card">
+
+  <h2>直近の解析AST</h2>
+
+  <pre id="astOutput" class="result">まだ解析されていません。</pre>
+
+ </div>
+
+</section>
+
+<section class="page" id="page-rules">
+
+ <h1>学習ルール管理</h1>
+
+ <p>この機能は機械学習ではありません。自分で登録したルールをブラウザに保存し、次回の解析にも利用します。</p>
+
+ <div class="card">
+
+  <h2>新しい言葉・処理を登録</h2>
+
+  <label>認識させたい言葉</label>
+
+  <input class="field" id="rulePhrase" placeholder="例：参加したとき">
+
+  <label>生成するJavaScriptコード</label>
+
+  <textarea id="ruleCode" placeholder="例：api.sendMessage(playerId, &quot;ようこそ&quot;);"></textarea>
+
+  <p class="small muted">使用可能な置換文字：{{playerId}}。コードは自分で内容を確認して登録してください。</p>
+
+  <button class="primary" id="addRule">ルールを保存</button>
+
+ </div>
+
+ <div class="card">
+
+  <div class="row between">
+
+   <h2>登録済みルール</h2>
+
+   <button id="exportRules">ルールを書き出す</button>
+
+  </div>
+
+  <div id="ruleList"></div>
+
+ </div>
+
+ <div class="card">
+
+  <h2>ルールの読み込み</h2>
+
+  <input type="file" id="importRules" accept=".json,application/json">
+
+ </div>
 
 </section>
 
 <section class="page" id="page-api">
 
-  <div class="welcome">
+ <h1>Bloxd API辞典</h1>
 
-    <h1>Bloxd API辞典</h1>
+ <div class="card">
 
-    <p>公式ドキュメントを検索できます。</p>
+  <p>APIの仕様は公式資料で確認してください。</p>
+
+  <div class="rule">
+
+   <b>公式API Reference</b>
+
+   <p>APIの関数・引数・戻り値など。</p>
+
+   <a href="https://github.com/Bloxdy/code-api/blob/main/API_REFERENCE.md" target="_blank" rel="noopener">公式API Referenceを開く</a>
+
+  </div>
+
+  <div class="rule">
+
+   <b>公式GitHub</b>
+
+   <p>API資料や関連ドキュメント。</p>
+
+   <a href="https://github.com/Bloxdy/code-api" target="_blank" rel="noopener">GitHubを開く</a>
 
   </div>
 
-  <div class="card">
+  <div class="notice">このサイトはAPIの仕様を自動取得していません。未知の関数を自動で使用しないようにしています。</div>
 
-    <div class="row">
-
-      <input id="apiSearch" class="field" placeholder="getPosition / setBlock / onPlayerJoin">
-
-      <button class="primary" id="apiSearchBtn">検索</button>
-
-    </div>
-
-    <div class="apiitem">
-
-      <strong>公式 API Reference</strong>
-
-      <p>apiオブジェクトのメソッド、引数、戻り値。</p>
-
-      <a href="https://bloxd.io/docs/api-reference" target="_blank" rel="noopener">公式API辞典</a>
-
-    </div>
-
-    <div class="apiitem">
-
-      <strong>Callbacks</strong>
-
-      <p>onPlayerJoin、tickなどのイベント。</p>
-
-      <a href="https://bloxd.io/docs/callbacks" target="_blank" rel="noopener">公式Callbacks</a>
-
-    </div>
-
-    <div class="apiitem">
-
-      <strong>GitHub</strong>
-
-      <p>公式API資料のソース。</p>
-
-      <a href="https://github.com/Bloxdy/code-api" target="_blank" rel="noopener">GitHub</a>
-
-    </div>
-
-  </div>
+ </div>
 
 </section>
 
 <section class="page" id="page-templates">
 
-  <div class="welcome"><h1>テンプレート</h1></div>
+ <h1>テンプレート</h1>
 
-  <div class="grid">
-
-    <div class="card">
-
-      <h3>プレイヤー参加</h3>
-
-      <p>参加時にメッセージを送信。</p>
-
-      <button data-use="join" class="primary">使用</button>
-
-    </div>
-
-    <div class="card">
-
-      <h3>チャットイベント</h3>
-
-      <p>チャット時の処理。</p>
-
-      <button data-use="chat" class="primary">使用</button>
-
-    </div>
-
-    <div class="card">
-
-      <h3>tickイベント</h3>
-
-      <p>定期的な処理。</p>
-
-      <button data-use="tick" class="primary">使用</button>
-
-    </div>
-
-    <div class="card">
-
-      <h3>メッセージ送信</h3>
-
-      <p>プレイヤーへのメッセージ。</p>
-
-      <button data-use="message" class="primary">使用</button>
-
-    </div>
-
-  </div>
+ <div class="grid" id="templateList"></div>
 
 </section>
 
 <section class="page" id="page-projects">
 
-  <div class="welcome"><h1>保存したプロジェクト</h1></div>
+ <h1>保存したプロジェクト</h1>
 
-  <div class="card">
+ <div class="card">
 
-    <div class="row between">
+  <div class="row between">
 
-      <h3>プロジェクト一覧</h3>
+   <h2>プロジェクト一覧</h2>
 
-      <button id="refreshProjects">更新</button>
-
-    </div>
-
-    <div id="allProjects" class="project-list"></div>
+   <button id="refreshProjects">更新</button>
 
   </div>
 
+  <div id="projectList"></div>
+
+ </div>
+
 </section>
 
-<footer>Bloxd Code Studio v2.0 · 非公式ファン開発ツール</footer>
+<footer>Bloxd Code Studio v3.0 · AI APIなし · ブラウザ内処理</footer>
 
 </main>
 
@@ -490,371 +554,619 @@ onPlayerJoin = (playerId) => {
 
 "use strict";
 
+/* ===================================
+
+   1. 基本設定・データ保存
+
+=================================== */
+
 const $ = id => document.getElementById(id);
 
-const templates = {
+const STORE = {
 
- join:`onPlayerJoin = (playerId) => {
+ projects:"bcs3_projects",
 
-    api.sendMessage(playerId, "ワールドへようこそ！");
-
-};`,
-
- chat:`onPlayerChat = (playerId, message) => {
-
-    // チャット内容に応じた処理
-
-};`,
-
- tick:`tick = (dt) => {
-
-    // 定期的に実行する処理
-
-};`,
-
- message:`api.sendMessage(playerId, "こんにちは！");`
+ rules:"bcs3_rules"
 
 };
 
-let currentPage = "home";
+function readStore(key, fallback=[]) {
+
+ try {
+
+  const v=JSON.parse(localStorage.getItem(key)||"null");
+
+  return v===null?fallback:v;
+
+ } catch(e) {
+
+  return fallback;
+
+ }
+
+}
+
+function writeStore(key,value) {
+
+ localStorage.setItem(key,JSON.stringify(value));
+
+}
+
+let lastAST=[];
+
+let lastUnknown=[];
 
 function go(page) {
 
- document.querySelectorAll(".page").forEach(p =>
+ document.querySelectorAll(".page").forEach(p=>{
 
-  p.classList.toggle("active", p.id === "page-" + page)
+  p.classList.toggle("active",p.id==="page-"+page);
 
- );
+ });
 
- document.querySelectorAll(".nav").forEach(n =>
+ document.querySelectorAll(".nav").forEach(b=>{
 
-  n.classList.toggle("active", n.dataset.page === page)
+  b.classList.toggle("active",b.dataset.page===page);
 
- );
+ });
 
- currentPage = page;
+ if(page==="rules")renderRules();
 
- if(page === "projects") renderProjects();
+ if(page==="projects")renderProjects();
 
- if(page === "home") renderRecent();
+ if(page==="brain")renderBrain();
 
  window.scrollTo(0,0);
 
 }
 
-document.querySelectorAll("[data-page]").forEach(b =>
+document.querySelectorAll("[data-page]").forEach(b=>{
 
- b.addEventListener("click", () => go(b.dataset.page))
-
-);
-
-document.querySelectorAll("[data-goto]").forEach(b =>
-
- b.addEventListener("click", () => go(b.dataset.goto))
-
-);
-
-function updateCounts() {
-
- const s = $("codeEditor").value;
-
- $("lineCount").textContent = "行数: " + (s ? s.split("\n").length : 0);
-
- $("charCount").textContent = "文字数: " + s.length;
-
-}
-
-$("codeEditor").addEventListener("input", updateCounts);
-
-updateCounts();
-
-function insertTemplate(key, replace=false) {
-
- if(replace || !$("codeEditor").value.trim()) {
-
-  $("codeEditor").value = templates[key];
-
- } else {
-
-  $("codeEditor").value += "\n\n" + templates[key];
-
- }
-
- updateCounts();
-
- go("editor");
-
-}
-
-document.querySelectorAll("[data-insert]").forEach(b =>
-
- b.addEventListener("click", () => insertTemplate(b.dataset.insert))
-
-);
-
-document.querySelectorAll("[data-use]").forEach(b =>
-
- b.addEventListener("click", () => insertTemplate(b.dataset.use,true))
-
-);
-
-// ------------------------------
-
-// 日本語文章解析エンジン
-
-// ------------------------------
-
-function escapeString(s) {
-
- return s.replace(/\\/g,"\\\\").replace(/"/g,'\\"')
-
-         .replace(/\n/g,"\\n");
-
-}
-
-function parseNaturalLanguage(input) {
-
- const text = input.trim();
-
- const lower = text.toLowerCase();
-
- if(!text) {
-
-  return {code:"",messages:["文章を入力してください。"],ok:false};
-
- }
-
- const messages = [];
-
- let event = "";
-
- let actions = [];
-
- // イベントを判定
-
- if(/参加|入室|ログイン|ワールドに入/.test(text)) {
-
-  event = "join";
-
- } else if(/チャット|発言|メッセージを送った/.test(text)) {
-
-  event = "chat";
-
- } else if(/一定時間|毎秒|定期的|時間ごと|tick/.test(lower)) {
-
-  event = "tick";
-
- } else if(/クリック/.test(text)) {
-
-  messages.push("クリックイベントは、具体的なBloxdコールバック仕様の確認が必要です。");
-
- } else {
-
-  messages.push("イベントを特定できませんでした。参加・チャット・定期処理などを指定してください。");
-
- }
-
- // メッセージを抽出
-
- const quoted = text.match(/[「『"](.*?)[」』"]/);
-
- let message = quoted ? quoted[1] : "";
-
- if(!message && /こんにちは/.test(text)) message = "こんにちは！";
-
- if(!message && /ようこそ/.test(text)) message = "ようこそ！";
-
- if(/メッセージ|表示|伝え|送信|こんにちは|ようこそ/.test(text)) {
-
-  actions.push({
-
-   type:"message",
-
-   value:message || "こんにちは！"
-
-  });
-
- }
-
- // カート生成
-
- if(/カート|乗り物|車両/.test(text)) {
-
-  const vehicleMatch = text.match(/(Yellow Kart|Green Kart|Red Kart|Blue Kart)/i);
-
-  const vehicle = vehicleMatch ? vehicleMatch[1] : "Yellow Kart";
-
-  actions.push({type:"vehicle",value:vehicle});
-
- }
-
- // 未対応機能の検出
-
- const knownWords = /参加|入室|ログイン|ワールドに入|チャット|発言|メッセージ|表示|伝え|送信|こんにちは|ようこそ|一定時間|毎秒|定期的|時間ごと|tick|カート|乗り物|車両|Yellow Kart|Green Kart|Red Kart|Blue Kart|プレイヤー|したら|すると|ください|して|を|に|が|は|と|で|の|する|させて|ください|出現|生成|乗せて|乗る|！|。|、|「|」|"|'/gi;
-
- const leftovers = text.replace(knownWords," ").replace(/\s+/g," ").trim();
-
- if(leftovers.length > 8) {
-
-  messages.push("一部の指示を解析できなかった可能性があります。生成コードを確認してください。");
-
- }
-
- if(!event) {
-
-  return {code:"",messages,ok:false};
-
- }
-
- if(actions.length === 0) {
-
-  messages.push("実行する動作を特定できませんでした。");
-
-  return {code:"",messages,ok:false};
-
- }
-
- let code = "";
-
- if(event === "join") {
-
-  code += "onPlayerJoin = (playerId) => {\n";
-
- }
-
- if(event === "chat") {
-
-  code += "onPlayerChat = (playerId, message) => {\n";
-
- }
-
- if(event === "tick") {
-
-  code += "tick = (dt) => {\n";
-
- }
-
- actions.forEach(action => {
-
-  if(action.type === "message") {
-
-   if(event === "tick") {
-
-    messages.push("tick内でメッセージを送る対象プレイヤーは自動判定できないため、コードを確認してください。");
-
-    code += '    // 対象プレイヤーを指定してメッセージを送信してください。\n';
-
-   } else {
-
-    code += '    api.sendMessage(playerId, "' + escapeString(action.value) + '");\n';
-
-   }
-
-  }
-
-  if(action.type === "vehicle") {
-
-   if(event !== "join") {
-
-    messages.push("カート生成はプレイヤー参加イベントとして生成するコードにしています。");
-
-   }
-
-   code +=
-
-`    const pos = api.getPosition(playerId);
-
-    const kart = api.attemptSpawnVehicle("${action.value}",
-
-        pos[0] + 2,
-
-        pos[1],
-
-        pos[2],
-
-        { spawnerId: playerId }
-
-    );
-
-    if (kart !== null) {
-
-        api.setPlayerVehicle(playerId, kart);
-
-    }
-
-`;
-
-  }
-
- });
-
- code += "};";
-
- messages.push("文章の解析が完了しました。");
-
- messages.push("生成コードは実際のワールドで動作確認してください。");
-
- return {code,messages,ok:true};
-
-}
-
-$("generateCode").onclick = () => {
-
- const result = parseNaturalLanguage($("taskInput").value);
-
- $("generatedCode").value = result.code;
-
- $("analysisResult").className = result.ok ? "result ok" : "result err";
-
- $("analysisResult").textContent = result.messages.map(x=>"・"+x).join("\n");
-
-};
-
-$("clearTask").onclick = () => {
-
- $("taskInput").value = "";
-
- $("generatedCode").value = "";
-
- $("analysisResult").textContent = "ここに解析結果が表示されます。";
-
-};
-
-document.querySelectorAll(".example").forEach((b,index) => {
-
- const examples = [
-
-  "プレイヤーが参加したら、ようこそ！と表示する",
-
-  "プレイヤーが参加したら、Yellow Kartを出現させて乗せる",
-
-  "プレイヤーがチャットしたときに処理する",
-
-  "一定時間ごとに処理を実行する"
-
- ];
-
- b.onclick = () => {
-
-  $("taskInput").value = examples[index];
-
-  $("generateCode").click();
-
- };
+ b.onclick=()=>go(b.dataset.page);
 
 });
 
-$("useGenerated").onclick = () => {
+document.querySelectorAll("[data-go]").forEach(b=>{
 
- if(!$("generatedCode").value.trim()) {
+ b.onclick=()=>go(b.dataset.go);
 
-  alert("先にコードを生成してください。");
+});
+
+/* ===================================
+
+   2. 日本語解析エンジン
+
+=================================== */
+
+/*
+
+  このエンジンはルールベースです。
+
+  未知の処理を推測してAPIを作ることはしません。
+
+*/
+
+function normalize(text) {
+
+ return text
+
+  .replace(/[　]/g," ")
+
+  .replace(/[！!]/g,"。")
+
+  .replace(/[？?]/g,"。")
+
+  .replace(/、/g,"、")
+
+  .replace(/\s+/g," ")
+
+  .trim();
+
+}
+
+function splitSentences(text) {
+
+ return normalize(text)
+
+  .split(/[。\n]+/)
+
+  .map(x=>x.trim())
+
+  .filter(Boolean);
+
+}
+
+function getRules() {
+
+ return readStore(STORE.rules,[]);
+
+}
+
+/* 文章からメッセージの内容を取り出す */
+
+function extractMessage(text) {
+
+ const patterns=[
+
+  /「([^」]+)」/,
+
+  /『([^』]+)』/,
+
+  /"([^"]+)"/,
+
+  /'([^']+)'/
+
+ ];
+
+ for(const p of patterns) {
+
+  const m=text.match(p);
+
+  if(m)return m[1];
+
+ }
+
+ return null;
+
+}
+
+/* 数字を取得 */
+
+function extractNumber(text) {
+
+ const m=text.match(/(\d+(?:\.\d+)?)/);
+
+ return m?Number(m[1]):null;
+
+}
+
+/* イベントを判定 */
+
+function detectEvent(text) {
+
+ if(/プレイヤー.*(参加|入室|入って|ログイン)|参加したら|入室したら/.test(text)) {
+
+  return "onPlayerJoin";
+
+ }
+
+ if(/プレイヤー.*(退出|退室|離脱)|退出したら/.test(text)) {
+
+  return "onPlayerLeave";
+
+ }
+
+ if(/チャット|発言|メッセージ.*送信/.test(text)) {
+
+  return "onPlayerChat";
+
+ }
+
+ if(/毎フレーム|毎回|定期的|tick/.test(text)) {
+
+  return "tick";
+
+ }
+
+ return null;
+
+}
+
+/* 条件を解析 */
+
+function parseCondition(text) {
+
+ let m;
+
+ m=text.match(/(?:メッセージ|チャット).*(?:に|が).*「([^」]+)」.*(?:含|入)/);
+
+ if(m) {
+
+  return {
+
+   type:"includes",
+
+   target:"message",
+
+   value:m[1]
+
+  };
+
+ }
+
+ m=text.match(/(?:メッセージ|チャット).*(?:が|は).*「([^」]+)」.*(?:一致|同じ)/);
+
+ if(m) {
+
+  return {
+
+   type:"equals",
+
+   target:"message",
+
+   value:m[1]
+
+  };
+
+ }
+
+ m=text.match(/(\d+)\s*(?:以上|を超えたら|を超える)/);
+
+ if(m) {
+
+  return {
+
+   type:"threshold",
+
+   value:Number(m[1]),
+
+   operator:">="
+
+  };
+
+ }
+
+ return null;
+
+}
+
+/* 処理を解析 */
+
+function parseAction(text,event) {
+
+ const msg=extractMessage(text);
+
+ /* メッセージ */
+
+ if(msg!==null && /(送|表示|伝え|知らせ|メッセージ)/.test(text)) {
+
+  return {
+
+   type:"message",
+
+   target:"playerId",
+
+   text:msg
+
+  };
+
+ }
+
+ /* 登録済みの自作ルール */
+
+ const rules=getRules();
+
+ for(const rule of rules) {
+
+  if(rule.phrase && text.includes(rule.phrase)) {
+
+   return {
+
+    type:"custom",
+
+    phrase:rule.phrase,
+
+    code:rule.code
+
+   };
+
+  }
+
+ }
+
+ /* 明確に対応している処理だけを許可 */
+
+ if(/位置を取得|座標を取得/.test(text)) {
+
+  return {
+
+   type:"unsupported",
+
+   reason:"位置取得APIは、このバージョンの確認済みAPI辞典に登録されていません。"
+
+  };
+
+ }
+
+ if(/ブロックを置|ブロックを設置/.test(text)) {
+
+  return {
+
+   type:"unsupported",
+
+   reason:"ブロック設置処理はAPI仕様の確認が必要です。"
+
+  };
+
+ }
+
+ if(/車を出|乗り物を出|スポーン/.test(text)) {
+
+  return {
+
+   type:"unsupported",
+
+   reason:"乗り物生成はAPIの引数や実行条件を確認してから追加します。"
+
+  };
+
+ }
+
+ return null;
+
+}
+
+/* 一文をASTへ */
+
+function parseSentence(sentence) {
+
+ const event=detectEvent(sentence);
+
+ const condition=parseCondition(sentence);
+
+ const action=parseAction(sentence,event);
+
+ return {
+
+  type:"sentence",
+
+  source:sentence,
+
+  event,
+
+  condition,
+
+  action
+
+ };
+
+}
+
+/* 全体の解析 */
+
+function analyze(text) {
+
+ const sentences=splitSentences(text);
+
+ const ast=[];
+
+ const unknown=[];
+
+ for(const sentence of sentences) {
+
+  const node=parseSentence(sentence);
+
+  if(node.action && node.action.type==="unsupported") {
+
+   unknown.push(sentence+"："+node.action.reason);
+
+   continue;
+
+  }
+
+  if(!node.event && !node.action) {
+
+   unknown.push(sentence+"：対応する処理を認識できませんでした。");
+
+   continue;
+
+  }
+
+  ast.push(node);
+
+ }
+
+ return {ast,unknown};
+
+}
+
+/* ===================================
+
+   3. ASTからJavaScriptを生成
+
+=================================== */
+
+function indent(code,spaces=4) {
+
+ const pad=" ".repeat(spaces);
+
+ return code.split("\n").map(x=>pad+x).join("\n");
+
+}
+
+function jsString(value) {
+
+ return JSON.stringify(String(value));
+
+}
+
+function generateAction(action) {
+
+ if(!action)return "";
+
+ if(action.type==="message") {
+
+  return `api.sendMessage(playerId, ${jsString(action.text)});`;
+
+ }
+
+ if(action.type==="custom") {
+
+  return action.code.replace(/\{\{playerId\}\}/g,"playerId");
+
+ }
+
+ return "";
+
+}
+
+function generateNode(node) {
+
+ const action=generateAction(node.action);
+
+ if(!action)return "";
+
+ let body=action;
+
+ if(node.condition) {
+
+  const c=node.condition;
+
+  if(c.type==="includes") {
+
+   body=`if (message.includes(${jsString(c.value)})) {\n${indent(action)}\n}`;
+
+  }
+
+  if(c.type==="equals") {
+
+   body=`if (message === ${jsString(c.value)}) {\n${indent(action)}\n}`;
+
+  }
+
+  if(c.type==="threshold") {
+
+   return "// 条件の対象となる変数を指定する必要があります。\n"+
+
+    "// 例：if (score >= "+c.value+") { ... }";
+
+  }
+
+ }
+
+ if(node.event==="onPlayerJoin") {
+
+  return `onPlayerJoin = (playerId) => {\n${indent(body)}\n};`;
+
+ }
+
+ if(node.event==="onPlayerChat") {
+
+  return `onPlayerChat = (playerId, message) => {\n${indent(body)}\n};`;
+
+ }
+
+ if(node.event==="onPlayerLeave") {
+
+  return `onPlayerLeave = (playerId) => {\n${indent(body)}\n};`;
+
+ }
+
+ if(node.event==="tick") {
+
+  return `tick = (dt) => {\n${indent(body)}\n};`;
+
+ }
+
+ if(!node.event) {
+
+  return "// イベントが指定されていません。\n"+body;
+
+ }
+
+ return "";
+
+}
+
+function compile(ast) {
+
+ const output=[];
+
+ for(const node of ast) {
+
+  const code=generateNode(node);
+
+  if(code)output.push(code);
+
+ }
+
+ return output.join("\n\n") || "// 生成できるコードがありません。";
+
+}
+
+/* ===================================
+
+   4. 生成ボタン
+
+=================================== */
+
+$("generate").onclick=()=>{
+
+ const input=$("request").value.trim();
+
+ if(!input) {
+
+  alert("文章を入力してください。");
 
   return;
 
  }
 
- $("codeEditor").value = $("generatedCode").value;
+ const result=analyze(input);
+
+ lastAST=result.ast;
+
+ lastUnknown=result.unknown;
+
+ const code=compile(result.ast);
+
+ $("generatedCode").value=code;
+
+ $("analysisResult").textContent=
+
+  "解析した文章："+splitSentences(input).length+"件\n"+
+
+  "認識した処理："+result.ast.length+"件\n"+
+
+  "未対応："+result.unknown.length+"件\n\n"+
+
+  result.ast.map((n,i)=>
+
+   `${i+1}. イベント: ${n.event||"指定なし"}\n`+
+
+   `   条件: ${JSON.stringify(n.condition)}\n`+
+
+   `   処理: ${JSON.stringify(n.action)}`
+
+  ).join("\n\n");
+
+ $("unknownResult").textContent=
+
+  result.unknown.length
+
+   ?result.unknown.map((x,i)=>(i+1)+". "+x).join("\n")
+
+   :"未対応の文章はありません。";
+
+ renderBrain();
+
+};
+
+$("example").onclick=()=>{
+
+ $("request").value=
+
+  "プレイヤーが参加したら「ようこそ！」とメッセージを送る。\n"+
+
+  "プレイヤーがチャットで「こんにちは」を含む発言をしたら「こんにちは！」とメッセージを送る。";
+
+};
+
+$("clearRequest").onclick=()=>{
+
+ $("request").value="";
+
+ $("generatedCode").value="";
+
+ $("analysisResult").textContent="まだ解析されていません。";
+
+ $("unknownResult").textContent="なし";
+
+};
+
+$("toEditor").onclick=()=>{
+
+ $("code").value=$("generatedCode").value;
 
  updateCounts();
 
@@ -862,137 +1174,315 @@ $("useGenerated").onclick = () => {
 
 };
 
-$("copyGenerated").onclick = async () => {
+$("copyGenerated").onclick=async()=>{
+
+ await copyText($("generatedCode").value);
+
+};
+
+/* ===================================
+
+   5. 解析エンジン情報
+
+=================================== */
+
+function renderBrain() {
+
+ $("astOutput").textContent=JSON.stringify(lastAST,null,2);
+
+ $("engineStats").textContent=
+
+  "文章分割：有効\n"+
+
+  "イベント解析：有効\n"+
+
+  "条件解析：有効\n"+
+
+  "処理解析：有効\n"+
+
+  "AST生成：有効\n"+
+
+  "JavaScript生成：有効\n"+
+
+  "独自ルール数："+getRules().length+"\n"+
+
+  "直近の認識処理数："+lastAST.length+"\n"+
+
+  "直近の未対応数："+lastUnknown.length;
+
+}
+
+/* ===================================
+
+   6. 自作ルール・辞書
+
+=================================== */
+
+function renderRules() {
+
+ const list=getRules();
+
+ const root=$("ruleList");
+
+ root.replaceChildren();
+
+ if(!list.length) {
+
+  root.textContent="登録されたルールはありません。";
+
+  return;
+
+ }
+
+ list.forEach((rule,index)=>{
+
+  const div=document.createElement("div");
+
+  div.className="rule";
+
+  const title=document.createElement("b");
+
+  title.textContent=rule.phrase;
+
+  const pre=document.createElement("pre");
+
+  pre.textContent=rule.code;
+
+  const del=document.createElement("button");
+
+  del.textContent="削除";
+
+  del.className="danger";
+
+  del.onclick=()=>{
+
+   const current=getRules();
+
+   current.splice(index,1);
+
+   writeStore(STORE.rules,current);
+
+   renderRules();
+
+  };
+
+  div.append(title,pre,del);
+
+  root.append(div);
+
+ });
+
+}
+
+$("addRule").onclick=()=>{
+
+ const phrase=$("rulePhrase").value.trim();
+
+ const code=$("ruleCode").value.trim();
+
+ if(!phrase||!code) {
+
+  alert("言葉とコードを入力してください。");
+
+  return;
+
+ }
+
+ if(code.length>5000) {
+
+  alert("コードが長すぎます。");
+
+  return;
+
+ }
+
+ const list=getRules();
+
+ list.push({phrase,code});
+
+ writeStore(STORE.rules,list);
+
+ $("rulePhrase").value="";
+
+ $("ruleCode").value="";
+
+ renderRules();
+
+ alert("ルールを保存しました。");
+
+};
+
+$("exportRules").onclick=()=>{
+
+ downloadFile(
+
+  JSON.stringify(getRules(),null,2),
+
+  "bloxd-rules.json",
+
+  "application/json"
+
+ );
+
+};
+
+$("importRules").onchange=async e=>{
+
+ const file=e.target.files[0];
+
+ if(!file)return;
 
  try {
 
-  await navigator.clipboard.writeText($("generatedCode").value);
+  const data=JSON.parse(await file.text());
 
-  alert("コピーしました！");
+  if(!Array.isArray(data))throw Error("形式が違います");
+
+  const valid=data.every(x=>
+
+   x && typeof x.phrase==="string" &&
+
+   typeof x.code==="string"
+
+  );
+
+  if(!valid)throw Error("ルールの形式が不正です");
+
+  writeStore(STORE.rules,data);
+
+  renderRules();
+
+  alert("読み込みました。");
+
+ } catch(err) {
+
+  alert("読み込みに失敗しました："+err.message);
+
+ }
+
+ e.target.value="";
+
+};
+
+/* ===================================
+
+   7. コードエディター
+
+=================================== */
+
+function updateCounts() {
+
+ const code=$("code").value;
+
+ $("counts").textContent=
+
+  "行数："+(code?code.split("\n").length:0)+
+
+  " / 文字数："+code.length;
+
+}
+
+$("code").addEventListener("input",updateCounts);
+
+$("check").onclick=()=>{
+
+ try {
+
+  new Function($("code").value);
+
+  $("checkResult").className="result good";
+
+  $("checkResult").textContent=
+
+   "構文チェック成功。\n"+
+
+   "JavaScriptの構文エラーは見つかりませんでした。\n"+
+
+   "※Bloxd APIの存在やゲーム内での動作は確認していません。";
 
  } catch(e) {
 
-  $("generatedCode").select();
+  $("checkResult").className="result bad";
 
-  alert("コードを選択しました。コピーしてください。");
+  $("checkResult").textContent="構文エラー："+e.message;
 
  }
 
 };
 
-// ------------------------------
-
-// エディター
-
-// ------------------------------
-
-$("checkCode").onclick = () => {
+async function copyText(text) {
 
  try {
 
-  new Function($("codeEditor").value);
+  await navigator.clipboard.writeText(text);
 
-  $("checkResult").className = "result ok";
-
-  $("checkResult").textContent =
-
-   "構文チェック成功：JavaScriptの構文エラーは見つかりませんでした。\n※Bloxd APIの存在や実行時の動作は検証していません。";
+  alert("コピーしました。");
 
  } catch(e) {
 
-  $("checkResult").className = "result err";
-
-  $("checkResult").textContent = "構文エラー: " + e.message;
-
- }
-
-};
-
-$("copyCode").onclick = async () => {
-
- try {
-
-  await navigator.clipboard.writeText($("codeEditor").value);
-
-  $("copyCode").textContent = "コピーしました！";
-
-  setTimeout(() => $("copyCode").textContent = "コピー",1400);
-
- } catch(e) {
-
-  alert("コード欄を選択してコピーしてください。");
-
- }
-
-};
-
-$("downloadCode").onclick = () => {
-
- const blob = new Blob([$(
-
-  "codeEditor").value],{type:"text/javascript;charset=utf-8"});
-
- const a = document.createElement("a");
-
- a.href = URL.createObjectURL(blob);
-
- a.download = (($("projectName").value || "bloxd-project")
-
-  .replace(/[\\/:*?"<>|]/g,"_")) + ".js";
-
- a.click();
-
- URL.revokeObjectURL(a.href);
-
-};
-
-// ------------------------------
-
-// プロジェクト保存
-
-// ------------------------------
-
-function getProjects() {
-
- try {
-
-  return JSON.parse(localStorage.getItem("bcs_projects") || "[]");
-
- } catch(e) {
-
-  return [];
+  alert("コピーできませんでした。文章を選択してコピーしてください。");
 
  }
 
 }
 
-function saveProject() {
+$("copyCode").onclick=()=>copyText($("code").value);
 
- const name = $("projectName").value.trim() || "無題のプロジェクト";
+function downloadFile(content,name,type) {
 
- const list = getProjects();
+ const blob=new Blob([content],{type:type+";charset=utf-8"});
 
- const item = {
+ const url=URL.createObjectURL(blob);
+
+ const a=document.createElement("a");
+
+ a.href=url;
+
+ a.download=name;
+
+ a.click();
+
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+
+}
+
+$("download").onclick=()=>{
+
+ const name=($("projectName").value||"bloxd-code")
+
+  .replace(/[\\/:*?"<>|]/g,"_");
+
+ downloadFile($("code").value,name+".js","text/javascript");
+
+};
+
+function saveCurrent() {
+
+ const list=readStore(STORE.projects,[]);
+
+ const name=$("projectName").value.trim()||"無題";
+
+ const item={
 
   id:Date.now(),
 
   name,
 
-  code:$("codeEditor").value,
+  code:$("code").value,
 
-  notes:$("projectNotes").value,
+  notes:$("notes").value,
 
   updated:new Date().toLocaleString("ja-JP")
 
  };
 
- const idx = list.findIndex(x=>x.name===name);
+ const index=list.findIndex(x=>x.name===name);
 
- if(idx>=0) {
+ if(index>=0) {
 
-  item.id=list[idx].id;
+  item.id=list[index].id;
 
-  list[idx]=item;
+  list[index]=item;
 
  } else {
 
@@ -1000,145 +1490,103 @@ function saveProject() {
 
  }
 
- localStorage.setItem("bcs_projects",JSON.stringify(list));
+ writeStore(STORE.projects,list);
 
  renderProjects();
 
- renderRecent();
-
- $("saveProject").textContent="保存しました！";
-
- setTimeout(()=>$("saveProject").textContent="保存",1300);
+ alert("プロジェクトを保存しました。");
 
 }
 
-$("saveProject").onclick=saveProject;
-
-$("headerSave").onclick=saveProject;
-
-function openProject(id) {
-
- const p=getProjects().find(x=>x.id===id);
-
- if(!p)return;
-
- $("projectName").value=p.name;
-
- $("codeEditor").value=p.code;
-
- $("projectNotes").value=p.notes||"";
-
- updateCounts();
-
- go("editor");
-
-}
-
-function deleteProject(id) {
-
- if(!confirm("このプロジェクトを削除しますか？"))return;
-
- localStorage.setItem("bcs_projects",
-
-  JSON.stringify(getProjects().filter(x=>x.id!==id)));
-
- renderProjects();
-
- renderRecent();
-
-}
-
-function projectNode(p) {
-
- const d=document.createElement("div");
-
- d.className="project";
-
- const info=document.createElement("div");
-
- const strong=document.createElement("strong");
-
- strong.textContent=p.name;
-
- const small=document.createElement("div");
-
- small.className="muted";
-
- small.textContent=p.updated||"";
-
- info.append(strong,small);
-
- const actions=document.createElement("div");
-
- actions.className="row";
-
- const open=document.createElement("button");
-
- open.textContent="開く";
-
- open.onclick=()=>openProject(p.id);
-
- const del=document.createElement("button");
-
- del.textContent="削除";
-
- del.className="danger";
-
- del.onclick=()=>deleteProject(p.id);
-
- actions.append(open,del);
-
- d.append(info,actions);
-
- return d;
-
-}
+$("saveBtn").onclick=saveCurrent;
 
 function renderProjects() {
 
- const list=getProjects();
+ const root=$("projectList");
 
- $("allProjects").replaceChildren();
+ root.replaceChildren();
+
+ const list=readStore(STORE.projects,[]);
 
  if(!list.length) {
 
-  $("allProjects").textContent="保存されたプロジェクトはありません。";
+  root.textContent="保存されたプロジェクトはありません。";
 
   return;
 
  }
 
- list.forEach(p=>$("allProjects").append(projectNode(p)));
+ list.forEach(p=>{
 
-}
+  const div=document.createElement("div");
 
-function renderRecent() {
+  div.className="rule";
 
- const list=getProjects().slice(0,3);
+  const title=document.createElement("b");
 
- $("recentProjects").replaceChildren();
+  title.textContent=p.name;
 
- if(!list.length) {
+  const date=document.createElement("p");
 
-  $("recentProjects").textContent="まだ保存されたプロジェクトはありません。";
+  date.textContent=p.updated||"";
 
-  return;
+  const open=document.createElement("button");
 
- }
+  open.textContent="開く";
 
- list.forEach(p=>$("recentProjects").append(projectNode(p)));
+  open.onclick=()=>{
+
+   $("projectName").value=p.name;
+
+   $("code").value=p.code;
+
+   $("notes").value=p.notes||"";
+
+   updateCounts();
+
+   go("editor");
+
+  };
+
+  const del=document.createElement("button");
+
+  del.textContent="削除";
+
+  del.className="danger";
+
+  del.onclick=()=>{
+
+   if(!confirm("削除しますか？"))return;
+
+   writeStore(STORE.projects,
+
+    readStore(STORE.projects,[]).filter(x=>x.id!==p.id)
+
+   );
+
+   renderProjects();
+
+  };
+
+  div.append(title,date,open,del);
+
+  root.append(div);
+
+ });
 
 }
 
 $("refreshProjects").onclick=renderProjects;
 
-$("newProject").onclick=()=>{
+$("newBtn").onclick=()=>{
+
+ if(!confirm("新しいプロジェクトを作りますか？"))return;
 
  $("projectName").value="新しいプロジェクト";
 
- $("codeEditor").value="// Bloxd World Code\n";
+ $("code").value="// Bloxd World Code\n";
 
- $("projectNotes").value="";
+ $("notes").value="";
 
  updateCounts();
 
@@ -1146,33 +1594,127 @@ $("newProject").onclick=()=>{
 
 };
 
-// ------------------------------
+/* ===================================
 
-// API検索
+   8. テンプレート
 
-// ------------------------------
+=================================== */
 
-function apiSearch() {
+const templates=[
 
- const q=$("apiSearch").value.trim();
+ {
 
- const base="https://bloxd.io/docs/api-reference";
+  name:"プレイヤー参加",
 
- const url=q ? base+"?search="+encodeURIComponent(q) : base;
+  description:"参加したプレイヤーにメッセージ",
 
- window.open(url,"_blank","noopener");
+  code:`onPlayerJoin = (playerId) => {
+
+    api.sendMessage(playerId, "ようこそ！");
+
+};`
+
+ },
+
+ {
+
+  name:"チャットイベント",
+
+  description:"チャットを受け取る",
+
+  code:`onPlayerChat = (playerId, message) => {
+
+    // チャットに応じた処理
+
+};`
+
+ },
+
+ {
+
+  name:"定期処理",
+
+  description:"ゲームの更新処理",
+
+  code:`tick = (dt) => {
+
+    // 定期的に実行する処理
+
+};`
+
+ },
+
+ {
+
+  name:"メッセージ送信",
+
+  description:"プレイヤーにメッセージ",
+
+  code:`api.sendMessage(playerId, "こんにちは！");`
+
+ }
+
+];
+
+function renderTemplates() {
+
+ const root=$("templateList");
+
+ root.replaceChildren();
+
+ templates.forEach(t=>{
+
+  const div=document.createElement("div");
+
+  div.className="card";
+
+  const title=document.createElement("h3");
+
+  title.textContent=t.name;
+
+  const desc=document.createElement("p");
+
+  desc.textContent=t.description;
+
+  const btn=document.createElement("button");
+
+  btn.className="primary";
+
+  btn.textContent="エディターに挿入";
+
+  btn.onclick=()=>{
+
+   $("code").value=t.code;
+
+   updateCounts();
+
+   go("editor");
+
+  };
+
+  div.append(title,desc,btn);
+
+  root.append(div);
+
+ });
 
 }
 
-$("apiSearchBtn").onclick=apiSearch;
+/* ===================================
 
-$("apiSearch").addEventListener("keydown",e=>{
+   9. 初期化
 
- if(e.key==="Enter")apiSearch();
+=================================== */
 
-});
+renderRules();
 
-renderRecent();
+renderProjects();
+
+renderTemplates();
+
+renderBrain();
+
+updateCounts();
 
 </script>
 
